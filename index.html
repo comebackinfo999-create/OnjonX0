@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onjon & Chowa - Our Love Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0b1c 0%, #3b1236 50%, #1a0b1c 100%);
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Floating Hearts Animation */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 77, 109, 0.3);
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Glassmorphism Card */
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 25px;
+            padding: 40px 30px;
+            max-width: 780px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffb3c1;
+            margin-bottom: 10px;
+        }
+
+        .couple-names {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff4d6d;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .heart-beat {
+            display: inline-block;
+            animation: beat 1.2s infinite;
+            color: #ff4d6d;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+
+        .start-date {
+            font-size: 1rem;
+            color: #e0aaff;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .start-date span {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ffb3c1;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* Timer Grid */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 179, 193, 0.2);
+            border-radius: 15px;
+            padding: 20px 10px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px);
+            border-color: #ff4d6d;
+        }
+
+        .time-box .number {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            display: block;
+        }
+
+        .time-box .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ffb3c1;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Total Days Summary */
+        .total-summary {
+            background: linear-gradient(90deg, rgba(255,77,109,0.2), rgba(201,24,74,0.2));
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 77, 109, 0.3);
+        }
+
+        .total-summary p {
+            font-size: 1rem;
+            color: #ffe5ec;
+        }
+
+        .total-summary strong {
+            color: #ff758f;
+            font-size: 1.15rem;
+        }
+
+        /* Age Cards Section */
+        .age-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .age-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(224, 170, 255, 0.2);
+            border-radius: 18px;
+            padding: 20px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .age-card:hover {
+            transform: translateY(-4px);
+            border-color: #e0aaff;
+        }
+
+        .age-card h3 {
+            font-size: 1.2rem;
+            color: #ff758f;
+            margin-bottom: 4px;
+        }
+
+        .age-card .dob {
+            font-size: 0.82rem;
+            color: #d8bbff;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .age-row {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .age-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .age-row-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffb3c1;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .age-row-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #d8bbff;
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 680px) {
+            .age-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .couple-names {
+                font-size: 2.5rem;
+            }
+            .timer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .time-box .number {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <div class="subtitle">Every Second With You</div>
+        <h1 class="couple-names">
+            Onjon <span class="heart-beat">❤</span> Sabikun Nahar Chowa
+        </h1>
+        <p class="start-date">Together Since: <span>January 1, 2025</span></p>
+
+        <div class="section-title">Relationship Duration</div>
+        <div class="timer-grid">
+            <div class="time-box">
+                <span class="number" id="years">0</span>
+                <span class="label">Years</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="months">0</span>
+                <span class="label">Months</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="days">0</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="minutes">00</span>
+                <span class="label">Minutes</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="seconds">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </div>
+
+        <div class="total-summary">
+            <p>That's a total of <strong id="totalDays">0</strong> days and <strong id="totalHours">0</strong> hours of loving you!</p>
+        </div>
+
+        <div class="section-title">Our Ages (Then vs. Now)</div>
+        <div class="age-grid">
+            <!-- Onjon -->
+            <div class="age-card">
+                <h3>Onjon</h3>
+                <span class="dob">Born: October 4, 2009</span>
+
+                <div class="age-row">
+                    <span class="age-row-title">When Relationship Started (Jan 1, 2025)</span>
+                    <div class="age-row-value" id="onjonStartAge">Loading...</div>
+                </div>
+
+                <div class="age-row">
+                    <span class="age-row-title">Current Live Age</span>
+                    <div class="age-row-value" id="onjonCurrentAge">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Sabikun Nahar Chowa -->
+            <div class="age-card">
+                <h3>Sabikun Nahar Chowa</h3>
+                <span class="dob">Born: September 9, 2010</span>
+
+                <div class="age-row">
+                    <span class="age-row-title">When Relationship Started (Jan 1, 2025)</span>
+                    <div class="age-row-value" id="chowaStartAge">Loading...</div>
+                </div>
+
+                <div class="age-row">
+                    <span class="age-row-title">Current Live Age</span>
+                    <div class="age-row-value" id="chowaCurrentAge">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <p class="quote">"In all the world, there is no heart for me like yours."</p>
+    </div>
+
+    <script>
+        // Dates (Note: JavaScript months are 0-indexed: 0 = Jan, 8 = Sep, 9 = Oct)
+        const startDate = new Date(2025, 0, 1, 0, 0, 0);
+        const onjonDob = new Date(2009, 9, 4, 0, 0, 0);
+        const chowaDob = new Date(2010, 8, 9, 0, 0, 0);
+
+        function getDetailedDiff(fromDate, toDate) {
+            let years = toDate.getFullYear() - fromDate.getFullYear();
+            let months = toDate.getMonth() - fromDate.getMonth();
+            let days = toDate.getDate() - fromDate.getDate();
+            let hours = toDate.getHours() - fromDate.getHours();
+            let minutes = toDate.getMinutes() - fromDate.getMinutes();
+            let seconds = toDate.getSeconds() - fromDate.getSeconds();
+
+            if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+            }
+            if (minutes < 0) {
+                minutes += 60;
+                hours--;
+            }
+            if (hours < 0) {
+                hours += 24;
+                days--;
+            }
+            if (days < 0) {
+                const prevMonth = new Date(toDate.getFullYear(), toDate.getMonth(), 0);
+                days += prevMonth.getDate();
+                months--;
+            }
+            if (months < 0) {
+                months += 12;
+                years--;
+            }
+
+            return { years, months, days, hours, minutes, seconds };
+        }
+
+        function formatAgeShort(diff) {
+            return `${diff.years}y ${diff.months}m ${diff.days}d`;
+        }
+
+        function formatAgeLive(diff) {
+            const h = String(diff.hours).padStart(2, '0');
+            const m = String(diff.minutes).padStart(2, '0');
+            const s = String(diff.seconds).padStart(2, '0');
+            return `${diff.years}y ${diff.months}m ${diff.days}d • ${h}:${m}:${s}`;
+        }
+
+        function updateTimer() {
+            const now = new Date();
+
+            // Relationship duration
+            const rlsnDiff = getDetailedDiff(startDate, now);
+            const diffTime = Math.abs(now - startDate);
+            const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const totalHours = Math.floor(diffTime / (1000 * 60 * 60));
+
+            document.getElementById('years').textContent = rlsnDiff.years;
+            document.getElementById('months').textContent = rlsnDiff.months;
+            document.getElementById('days').textContent = rlsnDiff.days;
+            document.getElementById('hours').textContent = String(rlsnDiff.hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(rlsnDiff.minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(rlsnDiff.seconds).padStart(2, '0');
+
+            document.getElementById('totalDays').textContent = totalDays.toLocaleString();
+            document.getElementById('totalHours').textContent = totalHours.toLocaleString();
+
+            // Ages at relationship start (01/01/2025)
+            const onjonAtStart = getDetailedDiff(onjonDob, startDate);
+            const chowaAtStart = getDetailedDiff(chowaDob, startDate);
+
+            document.getElementById('onjonStartAge').textContent = formatAgeShort(onjonAtStart);
+            document.getElementById('chowaStartAge').textContent = formatAgeShort(chowaAtStart);
+
+            // Current live ages
+            const onjonNow = getDetailedDiff(onjonDob, now);
+            const chowaNow = getDetailedDiff(chowaDob, now);
+
+            document.getElementById('onjonCurrentAge').textContent = formatAgeLive(onjonNow);
+            document.getElementById('chowaCurrentAge').textContent = formatAgeLive(chowaNow);
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Floating hearts background
+        function createHearts() {
+            const heartsBg = document.getElementById('heartsBg');
+            const heartSymbols = ['❤', '💖', '💕', '💗'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+                
+                heartsBg.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 500);
+        }
+
+        createHearts();
+    </script>
+</body>
+  </html>
+  
